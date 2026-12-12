@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="portal-theme.css?v=20261119-socials">
 <script src="portal-ui.js?v=20261119j" defer></script>
 <script src="portal-news.js?v=20261119c" defer></script>
+<link rel="stylesheet" href="portal-languages.css?v=1"><script src="portal-i18n.js?v=2"></script>
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -377,7 +378,7 @@ async function loadPlaylist(){
     inp.addEventListener("input",()=>{
       const q = words(inp.value);
       for(const card of $$(".filterable")){
-        const hay = words(card.dataset.title+" "+(card.dataset.desc||"")).includes(q);
+        const hay = words(card.textContent+" "+card.dataset.title+" "+(card.dataset.desc||"")).includes(q);
         card.style.display = (!q || hay) ? "" : "none";
       }
     });

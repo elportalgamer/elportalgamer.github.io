@@ -1,0 +1,4 @@
+El Portal Gamer: español, English (US), Português (Brasil), Français.
+Detección por navigator.languages, cambio con banderas y elección recordada.
+GitHub Pages: subir el contenido de esta carpeta, no el ZIP entero.
+El bot de Cloudflare ya sirve las traducciones desde /i18n y actualiza nuevos textos durante su ejecución normal.

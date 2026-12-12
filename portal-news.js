@@ -7,7 +7,7 @@
   const state={page:1,query:'',month:'',api:'',seed:[],totalPages:1,request:0};
   const labels={lanzamientos:'Lanzamientos',actualizaciones:'Actualizaciones',industria:'Industria',retro:'Retro',hardware:'Hardware',juegos:'Videojuegos'};
   const $=id=>document.getElementById(id);
-  const dateFormat=new Intl.DateTimeFormat('es-PE',{day:'numeric',month:'short',year:'numeric',timeZone:'America/Lima'});
+  const dateFormat={format:value=>new Intl.DateTimeFormat(window.PortalI18n?.locale||'es-PE',{day:'numeric',month:'short',year:'numeric',timeZone:'America/Lima'}).format(value)};
   const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   function safeURL(value,base=location.href){try{const url=new URL(value,base);return ['https:','http:'].includes(url.protocol)?url.href:null;}catch{return null;}}
   function expiresAt(item){if(item.expiresAt)return Date.parse(item.expiresAt);const d=new Date(item.publishedAt||item.date);const day=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+6);d.setUTCDate(Math.min(day,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()));return d.getTime();}
@@ -35,10 +35,10 @@
     else items.forEach(story=>grid.append(card(story)));
     if(archive){state.totalPages=data.totalPages||1;state.page=data.page||1;$('news-count').textContent=(data.total||0)+((data.total||0)===1?' noticia':' noticias');$('pageInfo').textContent='Página '+state.page+' de '+state.totalPages;$('prev').disabled=state.page<=1;$('next').disabled=state.page>=state.totalPages;
       const selected=$('news-month').value;const monthSelect=$('news-month');monthSelect.replaceChildren(new Option('Todos los meses',''));
-      (data.months||[]).forEach(month=>{const [year,m]=month.split('-');const label=new Date(Number(year),Number(m)-1,1).toLocaleDateString('es',{month:'long',year:'numeric'});monthSelect.add(new Option(label,month));});monthSelect.value=selected;
+      (data.months||[]).forEach(month=>{const [year,m]=month.split('-');const label=new Date(Number(year),Number(m)-1,1).toLocaleDateString(window.PortalI18n?.locale||'es',{month:'long',year:'numeric'});monthSelect.add(new Option(label,month));});monthSelect.value=selected;
     }
   }
-  async function load(){const request=++state.request;render(fallback());if(!state.api)return;try{const url=new URL(state.api+'/news');url.searchParams.set('limit',archive?'9':'3');url.searchParams.set('page',state.page);if(state.query)url.searchParams.set('q',state.query);if(state.month)url.searchParams.set('month',state.month);const data=await json(url);if(request===state.request&&((data.items||[]).length||!state.seed.filter(current).length))render(data);}catch{}}
+  async function load(){const request=++state.request;render(fallback());if(!state.api)return;try{const url=new URL(state.api+'/news');url.searchParams.set('lang',window.PortalI18n?.language||'es');url.searchParams.set('limit',archive?'9':'3');url.searchParams.set('page',state.page);if(state.query)url.searchParams.set('q',state.query);if(state.month)url.searchParams.set('month',state.month);const data=await json(url);if(request===state.request&&((data.items||[]).length||!state.seed.filter(current).length))render(data);}catch{}}
   function renderArticle(story){
     $('list-view').hidden=true;$('article-view').hidden=false;$('archive-heading').hidden=true;
     $('a-title').textContent=story.title;document.title=story.title+' — El Portal Gamer';
@@ -56,5 +56,6 @@
     if(articleId){await article();return;}load();
     if(archive){let timer;$('q').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>{state.query=$('q').value.trim();state.page=1;load();},250);});$('news-month').addEventListener('change',()=>{state.month=$('news-month').value;state.page=1;load();});$('prev').onclick=()=>{if(state.page>1){state.page--;load();}};$('next').onclick=()=>{if(state.page<state.totalPages){state.page++;load();}};}
   }
+  window.addEventListener('portal:language',()=>{if(articleId)article();else load();});
   init().catch(()=>render({items:[],total:0,totalPages:1,page:1}));
 })();
