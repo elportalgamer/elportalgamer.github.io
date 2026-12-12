@@ -153,7 +153,7 @@
 
 <script defer>
 /* ====== Config ====== */
-const API_KEY="AIzaSyCqPlM0Ab3-_mtFHPmrrgJTS1S4dBCbbMA";
+
 const PLAYLIST_ID="PLk3cei5OOiyvTQzg5FGgIRY3xs44F7Wzv";
 const MAX_RESULTS=20;
 
@@ -347,7 +347,7 @@ function renderMini(arr){ const grid=$("#mini-grid"); grid.innerHTML=""; arr.for
 /* ===== Playlist: siempre el más reciente ===== */
 async function loadPlaylist(){
   try{
-    const url = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=${PLAYLIST_ID}&maxResults=${MAX_RESULTS}&key=${API_KEY}&_=${Date.now()}`;
+    const url = 'reviews-latest.json?v='+Date.now();
     let data;
     try {
       const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(10000)});

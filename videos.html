@@ -53,12 +53,12 @@
   </main><footer class="site-footer"><a class="footer-wordmark" href="index.html">EL PORTAL <span>GAMER.</span></a><p>Reseñas, retro y rarezas. Con Nash y Paul Angel.</p><div class="footer-links"><a href="https://www.youtube.com/@elportalgamer" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 6 3-6 3Z" fill="var(--bg)"/></svg><span>YouTube</span></a><a href="https://www.instagram.com/soypaulangel/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a href="https://x.com/soypaulangel" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.4l-5.01-6.55L6.06 22H2.9l7.4-8.46L.8 2h6.56l4.53 5.99L18.9 2Zm-1.12 18h1.74L6.41 3.9H4.54L17.78 20Z"/></svg><span>X</span></a><a href="https://open.spotify.com/show/2pQduZjdzgXuifUuuVZYkx" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M6.5 9c3.5-1 7.7-.7 11 1M7 12.4c2.9-.9 6.7-.6 9.6.9M7.6 15.5c2.4-.7 5.4-.5 7.8.7" fill="none" stroke="var(--bg)" stroke-width="1.6" stroke-linecap="round"/></svg><span>Spotify</span></a><a href="index.html#contacto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>Contacto</span></a><span class="footer-copyright">© <span data-year>2026</span> El Portal Gamer</span></div></footer>
 
   <script>
-    const API_KEY = "AIzaSyCqPlM0Ab3-_mtFHPmrrgJTS1S4dBCbbMA";  
+
     const PLAYLIST_ID = "PLk3cei5OOiyvTQzg5FGgIRY3xs44F7Wzv"; 
     const MAX_RESULTS = 40;
 
     async function cargarVideos() {
-      let url = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=${PLAYLIST_ID}&maxResults=${MAX_RESULTS}&key=${API_KEY}`;
+      let url = 'reviews-latest.json?v='+Date.now();
       let data;
       try {
         const resp=await fetch(url,{signal:AbortSignal.timeout(10000)});
